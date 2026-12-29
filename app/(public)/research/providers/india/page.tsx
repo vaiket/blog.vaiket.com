@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ProviderDirectory from './ProviderDirectory'
-import { getProviderDirectory } from '../../../../lib/provider-directory'
+import MonetagAdScript from '../../../MonetagAdScript'
+import { getProviderDirectory } from '../../../../../lib/provider-directory'
 
 export const metadata: Metadata = {
   title: 'India Business Communication Provider Directory | Vaiket',
@@ -18,7 +19,7 @@ export default function IndiaProviderDirectoryPage() {
     isPartOf: { '@type': 'WebSite', name: 'Vaiket Blog', url: 'https://blog.vaiket.com/' },
     dateModified: directory.snapshotDate,
   }
-  return <main className="provider-page">
+  return <main className="provider-page"><MonetagAdScript />
     <header className="provider-header"><a href="/" className="provider-brand"><span className="provider-logo">V</span><span>Vaiket</span></a><a href="/posts">Blog</a></header>
     <div className="provider-shell"><nav className="provider-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/posts">Blog</a><span>›</span><span>Provider directory</span></nav>
       <div className="provider-intro"><span className="provider-pill">Draft research directory</span><h1>India business communication provider directory</h1><p>Selected providers and brands relevant to WhatsApp Business API, AI voice, RCS, CPaaS and MSME automation.</p><div className="provider-disclosure"><strong>Editorial disclosure:</strong> This is an unranked and incomplete research edition, not a list of the 1,000 largest companies. Descriptions are provider-reported public information; no live product test, ranking, endorsement or partnership is implied. Verify current availability, contracts, pricing, legal entity and India coverage before purchase.</div></div>

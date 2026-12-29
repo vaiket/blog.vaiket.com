@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { ResearchHeading } from '../../../lib/research-article'
+import type { ResearchHeading } from '../../../../lib/research-article'
 
 export function ResearchControls({ headings }: { headings: ResearchHeading[] }) {
   const [active, setActive] = useState('')

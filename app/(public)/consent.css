@@ -1,0 +1,127 @@
+.ad-consent-panel {
+  position: fixed;
+  z-index: 1000;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(460px, calc(100vw - 32px));
+  padding: 20px;
+  color: #17223a;
+  background: #fff;
+  border: 1px solid #d9e1ef;
+  border-radius: 16px;
+  box-shadow: 0 14px 48px rgb(16 36 75 / 20%);
+  font: 14px/1.55 system-ui, sans-serif;
+}
+
+.ad-consent-panel h2 {
+  margin: 0 0 8px;
+  color: #101b32;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.ad-consent-panel p {
+  margin: 0;
+}
+
+.ad-consent-panel a {
+  color: #0757c9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ad-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ad-consent-actions button,
+.ad-settings-button {
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.ad-allow-button {
+  color: #fff;
+  background: #0959db;
+}
+
+.ad-allow-button:hover {
+  background: #0648b5;
+}
+
+.ad-deny-button {
+  color: #23314a;
+  background: #f2f5fa;
+  border-color: #d8e0ed !important;
+}
+
+.ad-deny-button:hover {
+  background: #e7edf6;
+}
+
+.ad-settings-button {
+  position: fixed;
+  z-index: 999;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-height: 36px;
+  padding: 7px 11px;
+  color: #1b2a46;
+  background: #fff;
+  border-color: #d9e1ef;
+  box-shadow: 0 3px 14px rgb(16 36 75 / 12%);
+  font-size: 12px;
+}
+
+.ad-consent-actions button:focus-visible,
+.ad-settings-button:focus-visible {
+  outline: 3px solid #61a1ff;
+  outline-offset: 2px;
+}
+
+.advertising-privacy {
+  width: min(760px, calc(100% - 40px));
+  margin: 56px auto 96px;
+  color: #243047;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+
+.advertising-privacy h1,
+.advertising-privacy h2 {
+  color: #111d35;
+  line-height: 1.2;
+}
+
+.advertising-privacy h1 {
+  margin-bottom: 18px;
+  font-size: clamp(30px, 5vw, 46px);
+}
+
+.advertising-privacy li + li {
+  margin-top: 8px;
+}
+
+.advertising-privacy a {
+  color: #0757c9;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .ad-consent-panel {
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    padding: 16px;
+  }
+
+  .ad-consent-actions button {
+    flex: 1 1 130px;
+  }
+}

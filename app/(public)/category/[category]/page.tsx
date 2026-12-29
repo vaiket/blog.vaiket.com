@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
-import { canonicalCategorySlug, categoryDefinitions, getCategoryPosts } from '../../../lib/blog-catalog'
+import { canonicalCategorySlug, categoryDefinitions, getCategoryPosts } from '../../../../lib/blog-catalog'
+import MonetagAdScript from '../../MonetagAdScript'
 import './category.css'
 
 export function generateStaticParams() { return Object.keys(categoryDefinitions).filter(slug => getCategoryPosts(slug).length).map(category => ({ category })) }
@@ -21,5 +22,5 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const posts = getCategoryPosts(canonical)
   if (!definition || !posts.length) notFound()
   const jsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: definition.title, description: definition.description, url: `https://blog.vaiket.com/category/${category}` }
-  return <main className="category-page"><header className="category-header"><a href="/" className="category-brand"><span>V</span>Vaiket</a><a href="/posts">Blog</a></header><div className="category-shell"><nav className="category-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/posts">Blog</a><span>›</span><span>{definition.title}</span></nav><span className="category-pill">Category</span><h1>{definition.title}</h1><p className="category-description">{definition.description}</p><div className="category-grid">{posts.map(post => <a href={`/posts/${post.slug}`} className="category-card" key={post.slug}><img src={post.image} alt="" /><div className="category-tags">{post.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><h2>{post.title}</h2><p>{post.description}</p><small>{post.date} · {post.readingTime}</small></a>)}</div></div><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} /></main>
+  return <main className="category-page"><MonetagAdScript /><header className="category-header"><a href="/" className="category-brand"><span>V</span>Vaiket</a><a href="/posts">Blog</a></header><div className="category-shell"><nav className="category-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/posts">Blog</a><span>›</span><span>{definition.title}</span></nav><span className="category-pill">Category</span><h1>{definition.title}</h1><p className="category-description">{definition.description}</p><div className="category-grid">{posts.map(post => <a href={`/posts/${post.slug}`} className="category-card" key={post.slug}><img src={post.image} alt="" /><div className="category-tags">{post.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div><h2>{post.title}</h2><p>{post.description}</p><small>{post.date} · {post.readingTime}</small></a>)}</div></div><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} /></main>
 }

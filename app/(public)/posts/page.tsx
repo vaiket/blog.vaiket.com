@@ -1,5 +1,6 @@
 import PostsClient from './PostsClient'
-import { getResearchArticle, getResearchSlugs } from '../../lib/research-article'
+import MonetagAdScript from '../MonetagAdScript'
+import { getResearchArticle, getResearchSlugs } from '../../../lib/research-article'
 
 export default function PostsPage() {
   const researchPosts = getResearchSlugs().flatMap(slug => {
@@ -12,5 +13,5 @@ export default function PostsPage() {
     const tags = article.tags.slice(0, 3)
     return [{ type: 'research', slug: article.slug, tags, title: article.title, desc: article.description, date, time: `${article.readingMinutes} min read`, image: '/luminous-ai-wave-mesh.png', searchText: article.content }]
   })
-  return <PostsClient researchPosts={researchPosts} />
+  return <><MonetagAdScript /><PostsClient researchPosts={researchPosts} /></>
 }

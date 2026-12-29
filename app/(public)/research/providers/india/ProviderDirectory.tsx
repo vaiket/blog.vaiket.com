@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { ProviderRecord } from '../../../../lib/provider-directory'
+import type { ProviderRecord } from '../../../../../lib/provider-directory'
 import './providers.css'
 
 export default function ProviderDirectory({ providers }: { providers: ProviderRecord[] }) {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { LuBrainCircuit, LuBuilding2, LuFlaskConical, LuGift, LuLayers3, LuMessageCircle, LuShoppingCart, LuZap } from 'react-icons/lu'
+import MonetagAdScript from './MonetagAdScript'
 
 const Arrow = () => <span aria-hidden="true" className="arrow">›</span>
 
@@ -44,7 +45,7 @@ const cards = [
 export default function Home() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
-  return <main>
+  return <main><MonetagAdScript />
     <header className="site-header"><div className="brand"><BrandMark /><span>Vaiket</span></div><a className="blog-link" href="#latest">Blog</a><nav><a href="#">AI</a><a href="#">Automation</a><a href="#">Commerce</a><a href="#">WhatsApp</a><a href="#">Research</a><a href="#">Product</a><a href="#">Company</a></nav><div className="header-actions"><button className="search" aria-label="Search"><SearchIcon /></button><button className="subscribe-top" onClick={() => document.getElementById('newsletter')?.scrollIntoView({ behavior: 'smooth' })}>Subscribe</button></div></header>
     <div className="page-shell"><section className="content"><section className="feature"><div className="feature-copy"><span className="pill featured">Featured</span><h1>The Rise of Agentic AI:<br />From Tools to Autonomous<br />Business Systems</h1><p>How AI agents are moving beyond simple automation to run complex business workflows, drive growth, and create real impact.</p><div className="byline"><span className="author-mark">V</span><b>Vaiket Team</b><span>·</span><span>Nov 20, 2026</span><span>·</span><span>8 min read</span></div></div><HeroArtwork /></section>
       <section className="latest" id="latest"><div className="section-heading"><h2>Latest from Vaiket</h2><a href="/posts">View all posts <span>→</span></a></div><div className="cards">{cards.map((card) => <a href={`/posts/${card.slug}`} className="card-link" style={{ display: 'block', cursor: 'pointer' }} key={card.title}><article className="card"><CardArtwork type={card.type} /><div className="tags">{card.tags.map(tag => <span className="pill" key={tag}>{tag}</span>)}</div><h3>{card.title}</h3><p>{card.desc}</p><div className="meta">{card.date} <span>·</span> {card.time}</div></article></a>)}</div></section></section>
